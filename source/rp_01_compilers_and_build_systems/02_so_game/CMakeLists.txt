@@ -1,6 +1,8 @@
-cmake_minimum_required (VERSION 2.8.11)
+cmake_minimum_required (VERSION 4.5.1)
 project (so_game)
 
+# force the user of the OLD legacy library because of the "glEnable" method uses in the source files
+set (OpenGL_GL_PREFERENCE LEGACY)
 find_package(OpenGL REQUIRED)
 find_package(GLUT REQUIRED)
 
@@ -8,6 +10,9 @@ add_executable(so_game helpers.c  image.c  so_game.c  surface.c  vec3.c  vehicle
 
 include_directories(${OPENGL_INCLUDE_DIRS} ${GLUT_INCLUDE_DIRS})
 
+set_target_properties(so_game PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/executables"
+)
 target_link_libraries(so_game
   ${OPENGL_gl_LIBRARY}
   ${OPENGL_glu_LIBRARY}
