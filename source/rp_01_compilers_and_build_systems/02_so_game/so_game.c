@@ -90,7 +90,7 @@ void idle() {
 
 int main(int argc, char **argv) {
   if (argc<3) {
-    printf("usage: %s <elevation_image> <texture_image>\n", argv[1]);
+    printf("usage: %s <elevation_image> <texture_image>\n", argv[0]);
     exit(-1);
   }
   char* elevation_filename=argv[1];
