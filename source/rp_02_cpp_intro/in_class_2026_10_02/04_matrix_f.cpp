@@ -7,7 +7,7 @@ struct MatrixF {
   unsigned long size;
   float* v; // elements to the data
 
-  float get(const int row, const int col) const {
+  const float& get(const int row, const int col) const {
     return v[row * cols + col];
   }
 
@@ -17,7 +17,7 @@ struct MatrixF {
     v[position]=f;
   }
 
-  const float& operator()(unsigned int row, unsigned int col) {
+  const float& operator()(unsigned int row, unsigned int col) const {
     return v[row * cols + col];
   }
 
@@ -149,7 +149,7 @@ struct MatrixF {
 void dump(const MatrixF& matrix, string name) {
   for (unsigned int i=0; i<matrix.rows; i++) {
     for (unsigned int j=0; j<matrix.cols; j++) {
-      cout << name << "["<< i << "," << j << "]=" << matrix.get(i,j) << endl;
+      cout << name << "["<< i << "," << j << "]=" << matrix(i,j) << endl;
     }
   }
 }
