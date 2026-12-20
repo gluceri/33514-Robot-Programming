@@ -125,7 +125,7 @@ VecT<T> VecT<T>::operator *(const float& scalar) {
 // MULTIPLICATION VECTOR
 template <typename T>
 VecT<T> VecT<T>::operator *(const VecT<T>& second) {
-    VecT result = VecT(1);
+    VecT<float> result = VecT(1);
     result[0] = 0.0;
 
     VecT first = VecT(*this);
