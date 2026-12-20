@@ -44,7 +44,7 @@ void printAll(Printable** dv, int size) {
 }
 
 
-int main() {
+int main(int argc, char** argv) {
   PrintableDrawablePoint p1(1,1);
   PrintableDrawablePoint p2(0,0);
   rotate(p2, p1, M_PI/4);
