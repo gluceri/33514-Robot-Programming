@@ -24,3 +24,19 @@ set_target_properties(i03 PROPERTIES
 target_link_libraries(i03
   m
 )
+
+add_executable(d01 common.cpp d01.cpp)
+set_target_properties(d01 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/executables"
+)
+target_link_libraries(d01
+  m
+)
+
+add_executable(m01 m01.cpp)
+set_target_properties(m01 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/executables"
+)
+target_link_libraries(m01
+  m
+)
