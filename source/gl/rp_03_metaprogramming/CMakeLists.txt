@@ -17,3 +17,12 @@ set_target_properties(meta02 PROPERTIES
 target_link_libraries(meta02
   m
 )
+
+
+add_executable(list01 list.cpp)
+set_target_properties(list01 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/executables"
+)
+target_link_libraries(list01
+  m
+)
