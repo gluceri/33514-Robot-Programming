@@ -125,11 +125,11 @@ VecT<T> VecT<T>::operator *(const float& scalar) {
 // MULTIPLICATION VECTOR
 template <typename T>
 VecT<T> VecT<T>::operator *(const VecT<T>& second) {
-    VecT<float> result = VecT(1);
-    result[0] = 0.0;
+    VecT<T> result = VecT<T>(1);
+    result[0] = 0;
 
-    VecT first = VecT(*this);
-    float value = 0.0;
+    VecT<T> first = VecT<T>(*this);
+    T value = 0;
     if (first.size != second.size) {
         cerr << "Sizes don't match" << endl;
         return first;
