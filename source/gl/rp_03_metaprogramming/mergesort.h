@@ -13,7 +13,7 @@ template <typename T>
 void print(T *values, int size);
 
 template <typename T>
-T* sort(T *values, const int& size);
+void sort(T *values, const int& size);
 
 template <typename T>
 T* merge(T *valuesA, const int& sizeA, T *valuesB, const int& sizeB);
