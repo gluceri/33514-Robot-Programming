@@ -1,0 +1,107 @@
+#include <cstdlib>
+#include <iostream>
+#include <math.h>
+#include "mergesort.h"
+using namespace std;
+
+
+template<>
+float* randomValues<float>(const int& size, const float& max) {
+    srand(time({}));
+    float *res=new float[size];
+    for (int i=0; i<size; i++)
+        res[i] = max * static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
+    return res;
+}
+
+
+template<>
+int* randomValues<int>(const int& size, const int& max) {
+    float* tmp=randomValues<float>(size, max);
+    int *res=new int[size];
+    for (int i=0; i<size; i++)
+        res[i] = round(tmp[i]);
+    return res;
+}
+
+
+template <typename T>
+int Comparator<T>::operator() (const T a, const T b) {
+    if (a > b)
+        return 1;
+    else if (a < b)
+        return -1;
+    else
+        return 0;
+}
+template class Comparator<int>;
+template class Comparator<float>;
+
+
+template <typename T>
+void print(T *values, int size) {
+  while (size>0) {
+    cout << *values << (size == 1 ? "" : ", ");
+    values++;
+    size--;
+  }
+  cout << endl;
+}
+template void print<int>(int *values, int size);
+template void print<float>(float *values, int size);
+
+
+template <typename T>
+T* sort(T* values, const int& size){
+    if (size == 1)
+        return  values;
+    const int sizeA = size/2;
+    const int sizeB = size - sizeA;
+    T *halfA = sort(&values[0], sizeA);
+    T *halfB = sort(&values[sizeA], sizeB);
+    T *res = merge(halfA, sizeA, halfB, sizeB);
+    return res;
+}
+template float* sort<float>(float* values, const int& size);
+template int* sort<int>(int* values, const int& size);
+
+
+template <typename T>
+T* merge(T *valuesA, const int& sizeA, T *valuesB, const int& sizeB) {
+    Comparator<T> comparator;
+    int size = sizeA+sizeB;
+    T *res = new T[size];
+    int idxA=0, idxB = 0, idx = 0;
+    T v;
+    while (idx < size) {
+        if (idxA == sizeA) {
+            v = valuesB[idxB++];
+        } else if (idxB == sizeB) {
+            v = valuesA[idxA++];
+        } else {
+            T vA = valuesA[idxA];
+            T vB = valuesB[idxB];
+            switch (comparator(vA, vB)) {
+                case -1:
+                case 0:
+                    v = vA;
+                    idxA++;
+                    break;
+                case 1:
+                    v = vB;
+                    idxB++;
+                    break;
+            }
+        }
+        res[idx++] = v;
+    }
+    return res;
+}
+template float* merge(float* valuesA, const int& sizeA, float* valuesB, const int& sizeB);
+template int* merge(int* valuesA, const int& sizeA, int* valuesB, const int& sizeB);
+
+
+
+
+
+

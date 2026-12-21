@@ -8,3 +8,12 @@ set_target_properties(meta01 PROPERTIES
 target_link_libraries(meta01
   m
 )
+
+
+add_executable(meta02 mergesort.cpp meta02.cpp)
+set_target_properties(meta02 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/executables"
+)
+target_link_libraries(meta02
+  m
+)
