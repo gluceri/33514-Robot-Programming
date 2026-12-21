@@ -25,6 +25,15 @@ int* randomValues<int>(const int& size, const int& max) {
 }
 
 
+template<>
+long* randomValues<long>(const int& size, const long& max) {
+    float* tmp=randomValues<float>(size, max);
+    long *res=new long[size];
+    for (int i=0; i<size; i++)
+        res[i] = round(tmp[i]);
+    return res;
+}
+
 template <typename T>
 int Comparator<T>::operator() (const T a, const T b) {
     if (a > b)
@@ -34,8 +43,6 @@ int Comparator<T>::operator() (const T a, const T b) {
     else
         return 0;
 }
-template class Comparator<int>;
-template class Comparator<float>;
 
 
 template <typename T>
@@ -47,8 +54,6 @@ void print(T *values, int size) {
   }
   cout << endl;
 }
-template void print<int>(int *values, int size);
-template void print<float>(float *values, int size);
 
 
 template <typename T>
@@ -62,8 +67,6 @@ T* sort(T* values, const int& size){
     T *res = merge(halfA, sizeA, halfB, sizeB);
     return res;
 }
-template float* sort<float>(float* values, const int& size);
-template int* sort<int>(int* values, const int& size);
 
 
 template <typename T>
@@ -97,8 +100,23 @@ T* merge(T *valuesA, const int& sizeA, T *valuesB, const int& sizeB) {
     }
     return res;
 }
-template float* merge(float* valuesA, const int& sizeA, float* valuesB, const int& sizeB);
+
+
+template class Comparator<int>;
+template void print<int>(int *values, int size);
+template int* sort<int>(int* values, const int& size);
 template int* merge(int* valuesA, const int& sizeA, int* valuesB, const int& sizeB);
+
+template class Comparator<float>;
+template void print<float>(float *values, int size);
+template float* sort<float>(float* values, const int& size);
+template float* merge(float* valuesA, const int& sizeA, float* valuesB, const int& sizeB);
+
+template class Comparator<long>;
+template void print<long>(long *values, int size);
+template long* sort<long>(long* values, const int& size);
+template long* merge(long* valuesA, const int& sizeA, long* valuesB, const int& sizeB);
+
 
 
 
